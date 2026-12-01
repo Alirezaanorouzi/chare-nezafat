@@ -4,8 +4,25 @@ import { prisma } from "@/lib/prisma";
 import type { SiteSettings } from "@/lib/types/site-settings";
 
 type StaticCatalog = typeof catalogJson;
-type ServiceRow = StaticCatalog["services"][number] & {
-  category: { id: string; nameFa: string; slug: string; iconKey?: string };
+
+export type ServiceRow = {
+  id: string;
+  categoryId: string;
+  titleFa: string;
+  slug: string;
+  summary: string;
+  body: string;
+  priceFrom: number | null;
+  priceUnit: string | null;
+  tags: unknown;
+  featured: boolean;
+  published: boolean;
+  category: {
+    id: string;
+    nameFa: string;
+    slug: string;
+    iconKey?: string;
+  };
 };
 
 function staticSettings(): SiteSettings {
@@ -90,9 +107,19 @@ export async function getServicesForCategory(categoryId: string) {
 
 function mapStaticService(s: StaticCatalog["services"][number]): ServiceRow {
   return {
-    ...s,
+    id: s.id,
+    categoryId: s.categoryId,
+    titleFa: s.titleFa,
+    slug: s.slug,
+    summary: s.summary,
+    body: s.body,
+    priceFrom: s.priceFrom,
+    priceUnit: s.priceUnit,
+    tags: s.tags,
+    featured: s.featured,
+    published: s.published,
     category: s.category,
-  } as ServiceRow;
+  };
 }
 
 export async function getPublishedServices(): Promise<ServiceRow[]> {
