@@ -3,8 +3,6 @@ import { Footer } from "@/components/site/Footer";
 import { MobileNav } from "@/components/site/MobileNav";
 import { FloatingCallButton } from "@/components/site/FloatingCallButton";
 import { getSiteSettings } from "@/lib/settings";
-import { isStaticPreview } from "@/lib/deploy-mode";
-import { PreviewBanner } from "@/components/site/PreviewBanner";
 
 export async function SiteShell({
   children,
@@ -17,11 +15,8 @@ export async function SiteShell({
 }) {
   const settings = await getSiteSettings();
 
-  const preview = isStaticPreview();
-
   return (
   <>
-    {preview ? <PreviewBanner /> : null}
     <Header
       phone={settings.phone}
       whatsapp={settings.whatsapp}
