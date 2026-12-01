@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { isStaticPreview } from "@/lib/deploy-mode";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: {
     default: "پنل مدیریت",
