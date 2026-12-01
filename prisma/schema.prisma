@@ -41,7 +41,6 @@ model SiteSettings {
   id              String @id @default("default")
   phone           String @default("02100000000")
   whatsapp        String @default("989120000000")
-  telegram        String @default("charenezafat")
   address         String @default("تهران، ایران")
   workingHours    String @default("شنبه تا پنج‌شنبه، ۸ تا ۲۰")
   metaTitle       String @default("چاره نظافت | خدمات نظافت حرفه‌ای")

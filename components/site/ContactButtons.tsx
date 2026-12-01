@@ -1,21 +1,19 @@
 import Link from "next/link";
-import { MessageCircle, Phone, Send } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { telLink, telegramLink, whatsappLink } from "@/lib/utils";
+import { telLink, whatsappLink } from "@/lib/utils";
 
 type Props = {
   phone: string;
   whatsapp: string;
-  telegram: string;
   compact?: boolean;
 };
 
-export function ContactButtons({ phone, whatsapp, telegram, compact }: Props) {
+export function ContactButtons({ phone, whatsapp, compact }: Props) {
   const wa = whatsappLink(
     whatsapp,
     "سلام، می‌خواهم برای نظافت با چاره نظافت هماهنگ کنم."
   );
-  const tg = telegramLink(telegram);
 
   if (compact) {
     return (
@@ -28,11 +26,6 @@ export function ContactButtons({ phone, whatsapp, telegram, compact }: Props) {
         <Button asChild size="icon" variant="secondary" className="rounded-full">
           <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="واتساپ">
             <MessageCircle className="h-5 w-5" />
-          </a>
-        </Button>
-        <Button asChild size="icon" variant="outline" className="rounded-full">
-          <a href={tg} target="_blank" rel="noopener noreferrer" aria-label="تلگرام">
-            <Send className="h-5 w-5" />
           </a>
         </Button>
       </div>
@@ -51,12 +44,6 @@ export function ContactButtons({ phone, whatsapp, telegram, compact }: Props) {
         <a href={wa} target="_blank" rel="noopener noreferrer">
           <MessageCircle className="h-4 w-4" />
           واتساپ
-        </a>
-      </Button>
-      <Button asChild variant="outline" className="flex-1">
-        <a href={tg} target="_blank" rel="noopener noreferrer">
-          <Send className="h-4 w-4" />
-          تلگرام
         </a>
       </Button>
       <Button asChild variant="ghost" className="flex-1 sm:hidden">

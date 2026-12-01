@@ -67,11 +67,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
         <section className="mt-8 hidden rounded-2xl border border-slate-100 bg-white p-4 md:block">
           <h2 className="mb-3 font-bold">رزرو این خدمت</h2>
-          <ContactButtons
-            phone={settings.phone}
-            whatsapp={settings.whatsapp}
-            telegram={settings.telegram}
-          />
+          <ContactButtons phone={settings.phone} whatsapp={settings.whatsapp} />
         </section>
       </article>
 
@@ -79,7 +75,6 @@ export default async function ServiceDetailPage({ params }: Props) {
         <ContactButtons
           phone={settings.phone}
           whatsapp={settings.whatsapp}
-          telegram={settings.telegram}
           compact
         />
       </div>

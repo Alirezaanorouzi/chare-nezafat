@@ -47,7 +47,6 @@ export const serviceSchema = z.object({
 export const settingsSchema = z.object({
   phone: z.string().min(5, "شماره تلفن را وارد کنید"),
   whatsapp: z.string().min(5, "شماره واتساپ را وارد کنید"),
-  telegram: z.string().min(2, "نام کاربری تلگرام را وارد کنید"),
   address: z.string().min(2, "آدرس را وارد کنید"),
   workingHours: z.string().min(2, "ساعات کاری را وارد کنید"),
   metaTitle: z.string().min(2, "عنوان سئو را وارد کنید"),

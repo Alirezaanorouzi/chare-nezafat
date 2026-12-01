@@ -43,14 +43,10 @@ export default async function HomePage({ searchParams }: Props) {
           </h1>
           <p className="mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
             با جستجو در بالای صفحه خدمت مناسب را پیدا کنید یا از دسته‌بندی‌ها
-            انتخاب کنید. هماهنگی سریع از طریق تماس، واتساپ یا تلگرام.
+            انتخاب کنید. هماهنگی سریع از طریق تماس یا واتساپ.
           </p>
           <div className="mt-5 md:hidden">
-            <ContactButtons
-              phone={settings.phone}
-              whatsapp={settings.whatsapp}
-              telegram={settings.telegram}
-            />
+            <ContactButtons phone={settings.phone} whatsapp={settings.whatsapp} />
           </div>
         </section>
 
@@ -111,7 +107,7 @@ export default async function HomePage({ searchParams }: Props) {
               {
                 icon: CheckCircle2,
                 title: "هماهنگی آسان",
-                text: "رزرو با تماس، واتساپ، تلگرام یا فرم تماس.",
+                text: "رزرو با تماس، واتساپ یا فرم تماس.",
               },
             ].map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-3">

@@ -15,11 +15,6 @@ export function whatsappLink(number: string, text?: string): string {
   return `${base}?text=${encodeURIComponent(text)}`;
 }
 
-export function telegramLink(username: string): string {
-  const clean = username.replace(/^@/, "").replace(/^https?:\/\/t\.me\//, "");
-  return `https://t.me/${clean}`;
-}
-
 export function telLink(phone: string): string {
   return `tel:${phone.replace(/\s/g, "")}`;
 }

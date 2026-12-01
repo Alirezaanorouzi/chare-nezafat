@@ -20,7 +20,6 @@ export async function SiteShell({
     <Header
       phone={settings.phone}
       whatsapp={settings.whatsapp}
-      telegram={settings.telegram}
       showSearch={showSearch}
       searchUrlPath={searchUrlPath}
     />

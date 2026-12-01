@@ -34,14 +34,6 @@ export default async function AdminSettingsPage() {
           hint="با کد کشور ایران، بدون +"
         />
         <SettingsField
-          label="تلگرام"
-          name="telegram"
-          defaultValue={settings.telegram}
-          placeholder="charenezafat"
-          dir="ltr"
-          hint="نام کاربری یا لینک تلگرام"
-        />
-        <SettingsField
           label="آدرس"
           name="address"
           defaultValue={settings.address}

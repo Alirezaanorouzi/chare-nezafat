@@ -7,7 +7,6 @@ import { ContactButtons } from "@/components/site/ContactButtons";
 type Props = {
   phone: string;
   whatsapp: string;
-  telegram: string;
   showSearch?: boolean;
   searchUrlPath?: string;
 };
@@ -15,7 +14,6 @@ type Props = {
 export function Header({
   phone,
   whatsapp,
-  telegram,
   showSearch = true,
   searchUrlPath = "/services",
 }: Props) {
@@ -35,12 +33,7 @@ export function Header({
             <StageName />
           </Link>
           <div className="hidden md:block">
-            <ContactButtons
-              phone={phone}
-              whatsapp={whatsapp}
-              telegram={telegram}
-              compact
-            />
+            <ContactButtons phone={phone} whatsapp={whatsapp} compact />
           </div>
         </div>
         {showSearch ? (

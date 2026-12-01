@@ -105,7 +105,6 @@ export async function updateSettings(formData: FormData) {
   const data = settingsSchema.parse({
     phone: formData.get("phone"),
     whatsapp: formData.get("whatsapp"),
-    telegram: formData.get("telegram"),
     address: formData.get("address"),
     workingHours: formData.get("workingHours"),
     metaTitle: formData.get("metaTitle"),
