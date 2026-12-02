@@ -13,9 +13,9 @@ export function FloatingCallButton({ phone }: { phone: string }) {
       href={telLink(phone)}
       className={cn(
         "fixed z-[60] flex h-14 w-14 items-center justify-center rounded-full",
-        "bg-brand-green text-white shadow-lg shadow-brand-green/35",
+        "bg-brand-navy text-brand-cream shadow-lg shadow-brand-navy/30",
         "transition-transform hover:scale-105 active:scale-95",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream-deep focus-visible:ring-offset-2 focus-visible:ring-offset-brand-cream",
         "bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 md:bottom-6 md:right-6"
       )}
       aria-label="تماس مستقیم با چاره نظافت"

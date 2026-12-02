@@ -24,11 +24,11 @@ export function ServiceCard({
 }: ServiceCardProps) {
   return (
     <Link href={`/services/${slug}`} className="block">
-      <Card className="h-full transition hover:border-brand-sky/40 hover:shadow-md">
+      <Card className="h-full border-brand-navy/10 bg-white/90 transition hover:border-brand-navy/25 hover:shadow-md">
         <div className="mb-2 flex items-start justify-between gap-2">
           <CardTitle className="leading-snug">{titleFa}</CardTitle>
           {featured ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-green/10 px-2 py-0.5 text-xs text-brand-green">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-brand-cream-deep px-2 py-0.5 text-xs text-brand-navy">
               <Sparkles className="h-3 w-3" />
               ویژه
             </span>
@@ -36,7 +36,7 @@ export function ServiceCard({
         </div>
         <p className="mb-3 text-sm text-slate-600 line-clamp-2">{summary}</p>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span className="rounded-full bg-brand-sky/10 px-2 py-1 text-brand-navy">
+          <span className="rounded-full bg-brand-cream-deep px-2 py-1 text-brand-navy">
             {categoryName}
           </span>
           {priceFrom != null ? (

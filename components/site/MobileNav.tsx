@@ -18,7 +18,7 @@ export function MobileNav() {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-brand-cream-deep bg-brand-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       aria-label="منوی اصلی"
     >
       <ul className="mx-auto flex max-w-lg items-stretch justify-around">
@@ -34,8 +34,8 @@ export function MobileNav() {
                 className={cn(
                   "flex flex-col items-center gap-0.5 px-2 py-2 text-xs",
                   active
-                    ? "text-brand-green"
-                    : "text-slate-500 hover:text-brand-navy"
+                    ? "text-brand-navy font-semibold"
+                    : "text-brand-navy/50 hover:text-brand-navy"
                 )}
               >
                 <Icon className="h-5 w-5" aria-hidden />

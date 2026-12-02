@@ -18,7 +18,7 @@ export function Header({
   searchUrlPath = "/services",
 }: Props) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-brand-cream-deep bg-brand-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2">
@@ -50,7 +50,7 @@ function StageName() {
   return (
     <div className="leading-tight">
       <span className="block text-base font-bold text-brand-navy">چاره نظافت</span>
-      <span className="text-xs text-slate-500">نظافت حرفه‌ای در ایران</span>
+      <span className="text-xs text-brand-navy/60">نظافت حرفه‌ای در ایران</span>
     </div>
   );
 }
