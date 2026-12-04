@@ -1,9 +1,22 @@
 import type { SiteSettings } from "@/lib/types/site-settings";
 
-/** Liara/production overrides — when set, used site-wide (header, footer, schema, CTAs). */
+function envPhone(): string | undefined {
+  return (
+    process.env.SITE_PHONE?.trim() ||
+    process.env.SITE_NUMBER?.trim() ||
+    process.env.PUBLIC_PHONE?.trim() ||
+    undefined
+  );
+}
+
+function envWhatsapp(): string | undefined {
+  return process.env.SITE_WHATSAPP?.trim() || undefined;
+}
+
+/** Liara/production overrides — header, footer, floating call, schema, CTAs. */
 export function applySiteContactEnv(settings: SiteSettings): SiteSettings {
-  const phone = process.env.SITE_PHONE?.trim();
-  const whatsapp = process.env.SITE_WHATSAPP?.trim();
+  const phone = envPhone();
+  const whatsapp = envWhatsapp();
   if (!phone && !whatsapp) return settings;
   return {
     ...settings,

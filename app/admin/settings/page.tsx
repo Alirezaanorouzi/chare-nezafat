@@ -23,7 +23,7 @@ export default async function AdminSettingsPage() {
           defaultValue={settings.phone}
           placeholder="02191001234"
           dir="ltr"
-          hint="در پنل ذخیره می‌شود. اگر در Liara متغیر SITE_PHONE تعریف شده باشد، همان اولویت دارد."
+          hint="در پنل ذخیره می‌شود. در Liara: SITE_PHONE یا SITE_NUMBER (و SITE_WHATSAPP) بر دیتابیس اولویت دارند."
         />
         <SettingsField
           label="واتساپ"
