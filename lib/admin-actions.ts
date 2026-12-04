@@ -11,6 +11,7 @@ import {
 } from "@/lib/validators";
 import { parseBlogSections } from "@/lib/blog-sections";
 import { BLOG_RELATED_LINK_OPTIONS } from "@/lib/blog-related-options";
+import { allocateBlogSlug } from "@/lib/generate-blog-slug";
 
 async function requireAdmin() {
   const session = await auth();
@@ -131,7 +132,6 @@ export async function upsertBlogPost(formData: FormData) {
   const label = (formData.get("relatedLandingLabel") as string) || "";
   const data = blogPostSchema.parse({
     title: formData.get("title"),
-    slug: formData.get("slug"),
     metaDescription: formData.get("metaDescription"),
     excerpt: formData.get("excerpt"),
     sectionsRaw: formData.get("sectionsRaw"),
@@ -151,7 +151,6 @@ export async function upsertBlogPost(formData: FormData) {
   }
   const payload = {
     title: data.title,
-    slug: data.slug,
     metaDescription: data.metaDescription,
     excerpt: data.excerpt,
     sections,
@@ -162,12 +161,15 @@ export async function upsertBlogPost(formData: FormData) {
   };
 
   const id = formData.get("id") as string | null;
-  let slug = data.slug;
+  let slug: string;
   if (id) {
-    const updated = await prisma.blogPost.update({ where: { id }, data: payload });
-    slug = updated.slug;
+    const existing = await prisma.blogPost.findUnique({ where: { id } });
+    if (!existing) throw new Error("مقاله یافت نشد");
+    slug = existing.slug;
+    await prisma.blogPost.update({ where: { id }, data: payload });
   } else {
-    await prisma.blogPost.create({ data: payload });
+    slug = await allocateBlogSlug(data.title);
+    await prisma.blogPost.create({ data: { ...payload, slug } });
   }
   revalidateBlogPaths(slug);
   revalidatePath("/admin/blog");

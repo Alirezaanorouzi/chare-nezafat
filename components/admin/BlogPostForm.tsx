@@ -28,15 +28,19 @@ export function BlogPostForm({ post }: { post?: BlogPost }) {
           placeholder="مثال: قیمت نظافت منزل در تهران"
           required
         />
-        <Field
-          label="نشانی URL (لاتین)"
-          name="slug"
-          defaultValue={post?.slug}
-          placeholder="ghimat-nazafat-manzel-tehran"
-          dir="ltr"
-          hint="در آدرس /blog/... استفاده می‌شود؛ برای سئو ثابت بماند."
-          required
-        />
+        {post ? (
+          <p className="text-sm text-slate-600">
+            نشانی مقاله:{" "}
+            <span className="font-mono text-brand-navy" dir="ltr">
+              /blog/{post.slug}
+            </span>
+            <FormHint>نشانی URL هنگام ایجاد به‌صورت خودکار و یکتا ساخته می‌شود و بعداً عوض نمی‌شود.</FormHint>
+          </p>
+        ) : (
+          <FormHint>
+            پس از ذخیره، نشانی لاتین یکتا برای /blog/... به‌صورت خودکار ساخته می‌شود (نیازی به وارد کردن دستی نیست).
+          </FormHint>
+        )}
         <div>
           <Label htmlFor="metaDescription">توضیح سئو (meta description)</Label>
           <Textarea

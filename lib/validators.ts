@@ -48,10 +48,6 @@ export const serviceSchema = z.object({
 
 export const blogPostSchema = z.object({
   title: z.string().min(2, "عنوان مقاله را وارد کنید"),
-  slug: z
-    .string()
-    .min(2, "نشانی URL الزامی است")
-    .regex(slugPattern, slugError),
   metaDescription: z.string().min(10, "توضیح سئو (متا) را وارد کنید"),
   excerpt: z.string().min(10, "خلاصه مقاله را وارد کنید"),
   sectionsRaw: z.string().min(10, "متن مقاله را وارد کنید"),
