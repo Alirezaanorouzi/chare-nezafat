@@ -6,6 +6,7 @@ import { ContactButtons } from "@/components/site/ContactButtons";
 import { getSiteSettings } from "@/lib/settings";
 import { formatPriceToman } from "@/lib/utils";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,7 +14,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return {};
-  return { title: service.titleFa, description: service.summary };
+  return pageMetadata({
+    title: `${service.titleFa} | خدمات چاره نظافت`,
+    description: service.summary,
+    path: `/services/${slug}`,
+    titleAbsolute: true,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {

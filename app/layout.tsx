@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { getSiteUrl } from "@/lib/site-url";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
@@ -9,19 +10,25 @@ const vazirmatn = Vazirmatn({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const siteUrl = getSiteUrl();
+const defaultTitle = "چاره نظافت | خدمات نظافت منزل، ساختمان و اداری در تهران";
+const defaultDescription =
+  "چاره نظافت؛ خدمات نظافت منزل، ساختمان، اداری، شیشه‌شویی و نظافت پس از نصب در تهران. رزرو آنلاین، تیم آموزش‌دیده و پشتیبانی سریع.";
 
 export const metadata: Metadata = {
   title: {
-    default: "چاره نظافت | خدمات نظافت حرفه‌ای",
+    default: defaultTitle,
     template: "%s | چاره نظافت",
   },
-  description:
-    "نظافت منزل، راه‌پله، شرکت و محل کار با تیم حرفه‌ای چاره نظافت در ایران.",
+  description: defaultDescription,
   metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   openGraph: {
     locale: "fa_IR",
     type: "website",
+    siteName: "چاره نظافت",
+    title: defaultTitle,
+    description: defaultDescription,
     images: [{ url: "/brand/logo.jpg" }],
   },
 };

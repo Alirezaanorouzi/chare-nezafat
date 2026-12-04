@@ -4,7 +4,15 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { ContactButtons } from "@/components/site/ContactButtons";
 import { getSiteSettings } from "@/lib/settings";
 
-export const metadata = { title: "تماس با ما" };
+import { pageMetadata } from "@/lib/seo/metadata";
+
+export const metadata = pageMetadata({
+  title: "تماس و درخواست قیمت | چاره نظافت تهران",
+  description:
+    "تماس تلفنی، واتساپ و فرم درخواست خدمات نظافت منزل و ساختمان در تهران.",
+  path: "/contact",
+  titleAbsolute: true,
+});
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();

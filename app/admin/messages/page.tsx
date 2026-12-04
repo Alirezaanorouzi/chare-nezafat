@@ -42,6 +42,18 @@ export default async function AdminMessagesPage() {
                   {m.serviceInterest}
                 </p>
               ) : null}
+              {m.area ? (
+                <p className="mt-1 text-sm">
+                  <span className="text-slate-500">محله: </span>
+                  {m.area}
+                </p>
+              ) : null}
+              {m.preferredDate ? (
+                <p className="mt-1 text-sm">
+                  <span className="text-slate-500">زمان تقریبی: </span>
+                  {m.preferredDate}
+                </p>
+              ) : null}
               <p className="mt-2 whitespace-pre-wrap text-sm leading-7">{m.message}</p>
               {!m.read ? (
                 <form action={markMessageRead.bind(null, m.id, true)} className="mt-3">

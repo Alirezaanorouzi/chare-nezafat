@@ -10,7 +10,10 @@ const links = [
   { href: "/admin", label: "ورود مدیران" },
 ];
 
-export const metadata = { title: "منوی بیشتر" };
+export const metadata = {
+  title: "منوی بیشتر",
+  robots: { index: false, follow: false },
+};
 
 export default function MorePage() {
   return (

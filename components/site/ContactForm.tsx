@@ -92,6 +92,21 @@ export function ContactForm({
         </select>
       </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="area">محله در تهران (اختیاری)</Label>
+          <Input id="area" placeholder="مثلاً پونک" {...register("area")} />
+        </div>
+        <div>
+          <Label htmlFor="preferredDate">تاریخ تقریبی (اختیاری)</Label>
+          <Input
+            id="preferredDate"
+            placeholder="مثلاً یکشنبه صبح"
+            {...register("preferredDate")}
+          />
+        </div>
+      </div>
+
       <div>
         <Label htmlFor="message">پیام شما</Label>
         <Textarea id="message" rows={5} {...register("message")} />

@@ -5,6 +5,7 @@ export const metadata = {
     default: "پنل مدیریت",
     template: "%s | پنل چاره نظافت",
   },
+  robots: { index: false, follow: false },
 };
 
 export default function AdminLayout({

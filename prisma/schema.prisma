@@ -52,6 +52,8 @@ model ContactMessage {
   name            String
   phone           String
   serviceInterest String?
+  area            String?
+  preferredDate   String?
   message         String
   read            Boolean  @default(false)
   createdAt       DateTime @default(now())

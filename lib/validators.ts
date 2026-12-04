@@ -8,6 +8,8 @@ export const contactFormSchema = z.object({
     .max(15)
     .regex(/^[\d۰-۹+\s-]+$/, "شماره تماس معتبر نیست"),
   serviceInterest: z.string().optional(),
+  area: z.string().max(120, "نام محله کوتاه‌تر باشد").optional(),
+  preferredDate: z.string().max(80, "تاریخ کوتاه‌تر باشد").optional(),
   message: z.string().min(5, "پیام را بنویسید"),
 });
 
