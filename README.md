@@ -40,16 +40,30 @@ npm run catalog:export
 
 ### لیارا
 
+دیسک لیارا روی پوشهٔ `storage/` سوار می‌شود (`liara.json`). چیدمان پیشنهادی:
+
+| مسیر روی دیسک | محتوا |
+|----------------|--------|
+| `storage/data/chare-nezafat.db` | SQLite (خدمات، تنظیمات، پیام‌های تماس) |
+| `storage/data/.initialized` | نشانگر «seed اولیه انجام شده» (دوباره seed نمی‌شود) |
+| `storage/uploads/` | تصاویر/فایل‌های آپلودشده (در آینده؛ URL: `/media/...`) |
+| `public/` | لوگو و عکس‌های ثابت داخل گیت (بخش build) |
+
 ```
 DATA_SOURCE=database
-DATABASE_URL=file:./storage/dev.db   # مسیر دیسک پایدار لیارا
+DATABASE_URL=file:./storage/data/chare-nezafat.db
 AUTH_SECRET=...
+AUTH_URL=https://charenezafat.liara.run
 ADMIN_EMAIL=...
 ADMIN_PASSWORD=...
-NEXT_PUBLIC_SITE_URL=https://...
+NEXT_PUBLIC_SITE_URL=https://charenezafat.liara.run
 ```
 
-سپس: `npm run build:liara` و `npm start`.
+`npm start` فقط **یک‌بار** (اولین بالا آمدن با دیسک خالی) seed می‌زند؛ بعد از آن دادهٔ پنل و پیام‌ها روی دیسک می‌ماند.
+
+```bash
+liara deploy --team-id=<LIARA_TEAM_ID> --api-token=<LIARA_API_KEY>
+```
 
 ### Vercel
 
