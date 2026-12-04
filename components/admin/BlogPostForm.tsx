@@ -88,7 +88,7 @@ export function BlogPostForm({ post }: { post?: BlogPost }) {
       </form>
       {post ? (
         <form action={deleteBlogPost.bind(null, post.id)} className="mt-4 max-w-2xl">
-          <Button type="submit" variant="destructive">
+          <Button type="submit" variant="outline" className="text-red-600">
             حذف مقاله
           </Button>
         </form>
