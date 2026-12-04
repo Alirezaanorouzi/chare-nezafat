@@ -5,12 +5,8 @@ import path from "node:path";
 import "./ensure-storage-dirs.mjs";
 import { migrateLegacyDatabaseFile } from "./migrate-legacy-storage.mjs";
 
-const isDatabase =
-  process.env.DATA_SOURCE === "database" &&
-  process.env.NEXT_PUBLIC_STATIC_SITE !== "true";
-
-if (isDatabase) {
-  const dbUrl = process.env.DATABASE_URL ?? "";
+if (process.env.DATABASE_URL) {
+  const dbUrl = process.env.DATABASE_URL;
   if (!dbUrl.includes("storage/")) {
     console.warn(
       "[storage] Warning: DATABASE_URL should point under storage/ on Liara (e.g. file:./storage/data/chare-nezafat.db)"

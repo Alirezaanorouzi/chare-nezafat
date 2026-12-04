@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
-import { isStaticPreview } from "@/lib/deploy-mode";
 import { prisma } from "@/lib/prisma";
 import {
   categorySchema,
@@ -11,9 +10,6 @@ import {
 } from "@/lib/validators";
 
 async function requireAdmin() {
-  if (isStaticPreview()) {
-    throw new Error("پنل مدیریت در نسخه آزمایشی غیرفعال است");
-  }
   const session = await auth();
   if (!session?.user) throw new Error("دسترسی مجاز نیست");
 }

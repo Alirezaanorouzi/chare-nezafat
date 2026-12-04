@@ -15,7 +15,6 @@ export function ContactForm({
   services: { slug: string; titleFa: string }[];
 }) {
   const [sent, setSent] = useState(false);
-  const [previewNote, setPreviewNote] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const {
@@ -38,8 +37,6 @@ export function ContactForm({
       setServerError("ثبت پیام انجام نشد. دوباره تلاش کنید.");
       return;
     }
-    const data = (await res.json()) as { preview?: boolean; message?: string };
-    setPreviewNote(data.preview ? data.message ?? null : null);
     setSent(true);
     reset();
   }
@@ -47,20 +44,13 @@ export function ContactForm({
   if (sent) {
     return (
       <div className="rounded-2xl border border-brand-green/30 bg-brand-green/10 p-6 text-center">
-        <p className="font-bold text-brand-green">
-          {previewNote ? "نسخه آزمایشی" : "پیام شما ثبت شد"}
-        </p>
-        <p className="mt-2 text-sm text-slate-600">
-          {previewNote ?? "به زودی با شما تماس می‌گیریم."}
-        </p>
+        <p className="font-bold text-brand-green">پیام شما ثبت شد</p>
+        <p className="mt-2 text-sm text-slate-600">به زودی با شما تماس می‌گیریم.</p>
         <Button
           type="button"
           variant="outline"
           className="mt-4"
-          onClick={() => {
-            setSent(false);
-            setPreviewNote(null);
-          }}
+          onClick={() => setSent(false)}
         >
           ارسال پیام جدید
         </Button>

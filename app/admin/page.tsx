@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { signOut } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { isStaticPreview } from "@/lib/deploy-mode";
 import { AdminNav } from "@/components/admin/AdminNav";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,8 +8,6 @@ import { Card } from "@/components/ui/card";
 export const metadata = { title: "داشبورد" };
 
 export default async function AdminDashboardPage() {
-  if (isStaticPreview()) return null;
-
   const [serviceCount, unread, categoryCount] = await Promise.all([
     prisma.service.count(),
     prisma.contactMessage.count({ where: { read: false } }),

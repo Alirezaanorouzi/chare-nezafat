@@ -1,22 +1,13 @@
 # چاره نظافت — وب‌سایت خدمات نظافت
 
-سایت فارسی و راست‌به‌چپ (RTL) برای معرفی خدمات نظافت، جستجو، دسته‌بندی‌ها و تماس. **دو حالت دیپلوی:**
-
-| | **Vercel (آزمایش)** | **لیارا (اصلی)** |
-|--|---------------------|------------------|
-| داده | `data/site-catalog.json` | Prisma + SQLite روی دیسک |
-| پنل `/admin` | غیرفعال (پیام راهنما) | فعال |
-| فرم تماس | نمایشی؛ ذخیره نمی‌شود | در دیتابیس |
-| env | `DATA_SOURCE=static` | `DATA_SOURCE=database` |
-
-اسکیمای Prisma و `prisma/seed.ts` برای لیارا همان‌طور می‌ماند.
+سایت فارسی و راست‌به‌چپ (RTL) برای معرفی خدمات نظافت، جستجو، دسته‌بندی‌ها، تماس و پنل مدیریت. **استقرار روی لیارا** با Prisma و SQLite روی دیسک پایدار.
 
 ## پیش‌نیاز
 
-- Node.js 20+
+- Node.js 22+
 - npm
 
-## محلی (لیارا-like)
+## توسعه محلی
 
 ```bash
 cp .env.example .env
@@ -26,31 +17,21 @@ npm run db:seed
 npm run dev
 ```
 
-## به‌روزرسانی دادهٔ نمایشی Vercel
+محلی می‌توانید از `DATABASE_URL="file:./dev.db"` استفاده کنید.
 
-بعد از تغییر در پنل لوکال:
+## استقرار لیارا
 
-```bash
-npm run catalog:export
-```
+دیسک (`chare-nezafat-data` → پوشه `storage/`):
 
-فایل `data/site-catalog.json` را commit کنید.
+| مسیر | محتوا |
+|------|--------|
+| `storage/data/chare-nezafat.db` | دیتابیس SQLite |
+| `storage/uploads/` | فایل‌های آپلود (URL: `/media/...`) |
+| `public/` | تصاویر ثابت داخل گیت (لوگو، بنر) |
 
-## متغیرهای محیطی
-
-### لیارا
-
-دیسک لیارا روی پوشهٔ `storage/` سوار می‌شود (`liara.json`). چیدمان پیشنهادی:
-
-| مسیر روی دیسک | محتوا |
-|----------------|--------|
-| `storage/data/chare-nezafat.db` | SQLite (خدمات، تنظیمات، پیام‌های تماس) |
-| `storage/data/.initialized` | نشانگر «seed اولیه انجام شده» (دوباره seed نمی‌شود) |
-| `storage/uploads/` | تصاویر/فایل‌های آپلودشده (در آینده؛ URL: `/media/...`) |
-| `public/` | لوگو و عکس‌های ثابت داخل گیت (بخش build) |
+متغیرهای محیط:
 
 ```
-DATA_SOURCE=database
 DATABASE_URL=file:./storage/data/chare-nezafat.db
 AUTH_SECRET=...
 AUTH_URL=https://charenezafat.liara.run
@@ -59,27 +40,13 @@ ADMIN_PASSWORD=...
 NEXT_PUBLIC_SITE_URL=https://charenezafat.liara.run
 ```
 
-`npm start` فقط **یک‌بار** (اولین بالا آمدن با دیسک خالی) seed می‌زند؛ بعد از آن دادهٔ پنل و پیام‌ها روی دیسک می‌ماند.
-
 ```bash
 liara deploy --team-id=<LIARA_TEAM_ID> --api-token=<LIARA_API_KEY>
 ```
 
-### Vercel
+فایل `liara.json` دیسک و پلتفرم Next را مشخص می‌کند.
 
-در داشبورد پروژه:
-
-```
-DATA_SOURCE=static
-NEXT_PUBLIC_STATIC_SITE=true
-NEXT_PUBLIC_SITE_URL=https://your-app.vercel.app
-```
-
-Build command: `npm run build:vercel` (یا همان `next build`).
-
-**نیاز به `DATABASE_URL` نیست.**
-
-## ورود مدیر (فقط لیارا)
+## ورود مدیر
 
 `/admin/login` — `ADMIN_EMAIL` / `ADMIN_PASSWORD`
 
@@ -87,4 +54,4 @@ Build command: `npm run build:vercel` (یا همان `next build`).
 
 - صفحات عمومی، جستجو، API تماس
 - پنل: دسته‌ها، خدمات، پیام‌ها، تنظیمات
-- `lib/catalog.ts` — خواندن از DB یا JSON بسته به `DATA_SOURCE`
+- `lib/catalog.ts` — خواندن از Prisma

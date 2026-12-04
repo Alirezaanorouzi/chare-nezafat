@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getServiceBySlug } from "@/lib/catalog";
-import { prisma } from "@/lib/prisma";
-import { isStaticPreview } from "@/lib/deploy-mode";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ContactButtons } from "@/components/site/ContactButtons";
 import { getSiteSettings } from "@/lib/settings";
@@ -13,12 +11,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (isStaticPreview()) {
-    const service = await getServiceBySlug(slug);
-    if (!service) return {};
-    return { title: service.titleFa, description: service.summary };
-  }
-  const service = await prisma.service.findUnique({ where: { slug } });
+  const service = await getServiceBySlug(slug);
   if (!service) return {};
   return { title: service.titleFa, description: service.summary };
 }

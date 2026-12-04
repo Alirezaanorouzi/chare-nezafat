@@ -3,8 +3,6 @@ import {
   getCategoryBySlug,
   getServicesForCategory,
 } from "@/lib/catalog";
-import { isStaticPreview } from "@/lib/deploy-mode";
-import { prisma } from "@/lib/prisma";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ServiceCard } from "@/components/site/ServiceCard";
 import { CategoryIcon } from "@/lib/icons";
@@ -14,12 +12,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if (isStaticPreview()) {
-    const cat = await getCategoryBySlug(slug);
-    if (!cat) return {};
-    return { title: cat.nameFa, description: cat.description ?? undefined };
-  }
-  const cat = await prisma.category.findUnique({ where: { slug } });
+  const cat = await getCategoryBySlug(slug);
   if (!cat) return {};
   return { title: cat.nameFa, description: cat.description ?? undefined };
 }

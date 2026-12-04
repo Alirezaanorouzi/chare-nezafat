@@ -45,9 +45,6 @@ dev.db-journal
 /storage/uploads/*
 !/storage/uploads/.gitkeep
 
-# vercel
-.vercel
-
 # typescript
 *.tsbuildinfo
 next-env.d.ts

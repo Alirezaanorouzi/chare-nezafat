@@ -1,6 +1,4 @@
-import { isStaticPreview } from "@/lib/deploy-mode";
 import { prisma } from "@/lib/prisma";
-import catalogJson from "@/data/site-catalog.json";
 
 function normalizeFa(text: string): string {
   return text
@@ -20,30 +18,6 @@ export async function searchPublishedServices(query: string) {
   const q = normalizeFa(query);
   if (!q) return [];
 
-  if (isStaticPreview()) {
-    return catalogJson.services
-      .filter((s) => s.published)
-      .map((s) => ({
-        ...s,
-        category: s.category,
-      }))
-      .filter((s) => {
-        const haystack = normalizeFa(
-          [
-            s.titleFa,
-            s.summary,
-            tagsToString(s.tags),
-            s.category.nameFa,
-          ].join(" ")
-        );
-        return haystack.includes(q);
-      })
-      .sort((a, b) => {
-        if (a.featured !== b.featured) return a.featured ? -1 : 1;
-        return a.titleFa.localeCompare(b.titleFa, "fa");
-      });
-  }
-
   const services = await prisma.service.findMany({
     where: { published: true },
     include: { category: true },
@@ -61,22 +35,6 @@ export async function searchPublishedServices(query: string) {
 export async function searchPublishedCategories(query: string) {
   const q = normalizeFa(query);
   if (!q) return [];
-
-  if (isStaticPreview()) {
-    const services = catalogJson.services.filter((s) => s.published);
-    return catalogJson.categories
-      .filter((c) => c.published)
-      .filter((c) => {
-        const haystack = normalizeFa([c.nameFa, c.description ?? ""].join(" "));
-        return haystack.includes(q);
-      })
-      .map((c) => ({
-        ...c,
-        _count: {
-          services: services.filter((s) => s.categorySlug === c.slug).length,
-        },
-      }));
-  }
 
   const categories = await prisma.category.findMany({
     where: { published: true },

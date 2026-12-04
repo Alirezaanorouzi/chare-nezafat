@@ -1,8 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
-import { isStaticPreview } from "@/lib/deploy-mode";
-
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
     Credentials({
@@ -37,7 +35,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   trustHost: true,
   callbacks: {
     authorized({ auth, request }) {
-      if (isStaticPreview()) return true;
       const { pathname } = request.nextUrl;
       if (pathname === "/admin/login") return true;
       if (pathname.startsWith("/admin")) return !!auth;
