@@ -1,14 +1,27 @@
-import type { BlogPost } from "@/content/seo/types";
+import type { BlogSection } from "@/lib/blog-types";
 
-export const BLOG_POSTS: BlogPost[] = [
+export type BlogSeed = {
+  slug: string;
+  title: string;
+  metaDescription: string;
+  excerpt: string;
+  sections: BlogSection[];
+  relatedLandingHref: string | null;
+  relatedLandingLabel: string | null;
+  publishedAt: Date;
+};
+
+export const BLOG_SEED_POSTS: BlogSeed[] = [
   {
     slug: "ghimat-nazafat-manzel-tehran",
     title: "قیمت نظافت منزل در تهران چطور حساب می‌شود؟",
     metaDescription:
       "عوامل موثر بر قیمت نظافت منزل در تهران: متراژ، نوع نظافت، تعداد سرویس و محله. راهنمای شفاف قبل از رزرو.",
-    publishedAt: "2025-11-15",
     excerpt:
       "قیمت یک عدد ثابت نیست؛ با دانستن این معیارها قبل از تماس تصمیم بهتری می‌گیرید و از سوءتفاهم جلوگیری می‌شود.",
+    publishedAt: new Date("2025-11-15"),
+    relatedLandingHref: "/nazafat-manzel-tehran",
+    relatedLandingLabel: "صفحه نظافت منزل در تهران",
     sections: [
       {
         heading: "متراژ و تعداد سرویس",
@@ -31,19 +44,17 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
-    relatedLanding: {
-      href: "/nazafat-manzel-tehran",
-      label: "صفحه نظافت منزل در تهران",
-    },
   },
   {
     slug: "nazafat-bad-az-tavallod-chi-miad",
     title: "نظافت بعد از تولد شامل چه کارهایی است؟",
     metaDescription:
       "چک‌لیست نظافت منزل بعد از تولد: اولویت اتاق نوزاد، آشپزخانه، بهداشت و مواد ملایم.",
-    publishedAt: "2025-11-22",
     excerpt:
       "بعد از تولد، تمرکز خانواده روی نوزاد است؛ نظافت باید سریع، بهداشتی و بدون استرس انجام شود.",
+    publishedAt: new Date("2025-11-22"),
+    relatedLandingHref: "/nazafat-ba-az-tavallod",
+    relatedLandingLabel: "خدمت نظافت بعد از تولد",
     sections: [
       {
         paragraphs: [
@@ -52,18 +63,16 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
-    relatedLanding: {
-      href: "/nazafat-ba-az-tavallod",
-      label: "خدمت نظافت بعد از تولد",
-    },
   },
   {
     slug: "fargh-nazafat-adi-va-omiqi",
     title: "تفاوت نظافت عادی و عمیق منزل",
     metaDescription:
       "کی نظافت عادی کافی است و کی به نظافت عمیق نیاز دارید؟ مقایسه برای خانواده‌های تهران.",
-    publishedAt: "2025-11-28",
     excerpt: "هر دو مفیدند؛ انتخاب بستگی به فاصله از آخرین نظافت جدی و هدف شما دارد.",
+    publishedAt: new Date("2025-11-28"),
+    relatedLandingHref: "/nazafat-manzel-tehran",
+    relatedLandingLabel: "رزرو نظافت منزل",
     sections: [
       {
         paragraphs: [
@@ -72,19 +81,17 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
-    relatedLanding: {
-      href: "/nazafat-manzel-tehran",
-      label: "رزرو نظافت منزل",
-    },
   },
   {
     slug: "entekhab-sharikat-nazafat-mo-tamed-tehran",
     title: "چطور شرکت نظافت معتبر در تهران انتخاب کنیم؟",
     metaDescription:
       "معیارهای انتخاب شرکت نظافت: شفافیت قیمت، بیمه و مسئولیت، نظرات واقعی و قرارداد شفاف.",
-    publishedAt: "2025-12-01",
     excerpt:
       "قیمت خیلی پایین بدون توضیح معمولاً قرارداد مبهم یا نیروی غیرمتخصص یعنی.",
+    publishedAt: new Date("2025-12-01"),
+    relatedLandingHref: "/contact",
+    relatedLandingLabel: "تماس با چاره نظافت",
     sections: [
       {
         paragraphs: [
@@ -93,13 +100,5 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
     ],
-    relatedLanding: {
-      href: "/contact",
-      label: "تماس با چاره نظافت",
-    },
   },
 ];
-
-export function getBlogPost(slug: string) {
-  return BLOG_POSTS.find((p) => p.slug === slug);
-}

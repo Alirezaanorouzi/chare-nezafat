@@ -46,6 +46,21 @@ export const serviceSchema = z.object({
   published: z.coerce.boolean(),
 });
 
+export const blogPostSchema = z.object({
+  title: z.string().min(2, "عنوان مقاله را وارد کنید"),
+  slug: z
+    .string()
+    .min(2, "نشانی URL الزامی است")
+    .regex(slugPattern, slugError),
+  metaDescription: z.string().min(10, "توضیح سئو (متا) را وارد کنید"),
+  excerpt: z.string().min(10, "خلاصه مقاله را وارد کنید"),
+  sectionsRaw: z.string().min(10, "متن مقاله را وارد کنید"),
+  relatedLandingHref: z.string().optional(),
+  relatedLandingLabel: z.string().optional(),
+  publishedAt: z.string().min(1, "تاریخ انتشار را وارد کنید"),
+  published: z.boolean(),
+});
+
 export const settingsSchema = z.object({
   phone: z.string().min(5, "شماره تلفن را وارد کنید"),
   whatsapp: z.string().min(5, "شماره واتساپ را وارد کنید"),

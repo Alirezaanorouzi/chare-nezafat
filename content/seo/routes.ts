@@ -1,5 +1,4 @@
 import { AREA_LANDINGS } from "@/content/seo/areas";
-import { BLOG_POSTS } from "@/content/seo/blog";
 import { SERVICE_LANDINGS } from "@/content/seo/landings";
 
 export const PUBLIC_STATIC_PATHS = [
@@ -14,11 +13,10 @@ export const PUBLIC_STATIC_PATHS = [
   "/mantagheh",
 ] as const;
 
-export function allSitemapPaths(): string[] {
+export function staticSitemapPaths(): string[] {
   return [
     ...PUBLIC_STATIC_PATHS,
     ...SERVICE_LANDINGS.map((l) => l.path),
     ...AREA_LANDINGS.map((a) => a.path),
-    ...BLOG_POSTS.map((p) => `/blog/${p.slug}`),
   ];
 }

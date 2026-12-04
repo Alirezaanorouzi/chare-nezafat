@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { applySiteContactEnv } from "@/lib/site-contact-env";
 
 export type ServiceRow = {
   id: string;
@@ -24,10 +25,12 @@ export async function getSiteSettings() {
   const settings = await prisma.siteSettings.findUnique({
     where: { id: "default" },
   });
-  if (settings) return settings;
-  return prisma.siteSettings.create({
-    data: { id: "default" },
-  });
+  const row =
+    settings ??
+    (await prisma.siteSettings.create({
+      data: { id: "default" },
+    }));
+  return applySiteContactEnv(row);
 }
 
 export type CategoryWithCount = {

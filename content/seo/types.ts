@@ -33,13 +33,3 @@ export type AreaLanding = {
   scheduling: string;
   faqs: SeoFaq[];
 };
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  metaDescription: string;
-  publishedAt: string;
-  excerpt: string;
-  sections: { heading?: string; paragraphs: string[] }[];
-  relatedLanding?: { href: string; label: string };
-};

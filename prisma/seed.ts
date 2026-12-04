@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { seedBlogs } from "./seed-blogs";
 
 const prisma = new PrismaClient();
 
@@ -201,6 +202,8 @@ async function main() {
       },
     });
   }
+
+  await seedBlogs(prisma);
 }
 
 main()

@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { LayoutDashboard, Layers, Mail, Settings, Sparkles } from "lucide-react";
+import { BookOpen, LayoutDashboard, Layers, Mail, Settings, Sparkles } from "lucide-react";
 
 const links = [
   { href: "/admin", label: "داشبورد", icon: LayoutDashboard },
   { href: "/admin/categories", label: "دسته‌ها", icon: Layers },
   { href: "/admin/services", label: "خدمات", icon: Sparkles },
+  { href: "/admin/blog", label: "مجله", icon: BookOpen },
   { href: "/admin/messages", label: "پیام‌ها", icon: Mail },
   { href: "/admin/settings", label: "تنظیمات", icon: Settings },
 ];

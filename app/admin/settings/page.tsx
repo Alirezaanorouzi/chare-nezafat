@@ -23,7 +23,7 @@ export default async function AdminSettingsPage() {
           defaultValue={settings.phone}
           placeholder="02191001234"
           dir="ltr"
-          hint="روی دکمه تماس و فوتر نمایش داده می‌شود"
+          hint="در پنل ذخیره می‌شود. اگر در Liara متغیر SITE_PHONE تعریف شده باشد، همان اولویت دارد."
         />
         <SettingsField
           label="واتساپ"
@@ -31,7 +31,7 @@ export default async function AdminSettingsPage() {
           defaultValue={settings.whatsapp}
           placeholder="989121234567"
           dir="ltr"
-          hint="با کد کشور ایران، بدون +"
+          hint="با کد کشور ایران، بدون +. اختیاری: SITE_WHATSAPP در Liara"
         />
         <SettingsField
           label="آدرس"

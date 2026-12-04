@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [{ url: "/brand/logo.jpg" }],
   },
+  icons: {
+    icon: [{ url: "/brand/logo.jpg", type: "image/jpeg" }],
+    apple: [{ url: "/brand/logo.jpg", type: "image/jpeg" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

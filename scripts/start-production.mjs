@@ -14,6 +14,7 @@ if (process.env.DATABASE_URL) {
   }
   migrateLegacyDatabaseFile();
   execSync("npx prisma db push", { stdio: "inherit" });
+  execSync("npx tsx prisma/seed-blogs.ts", { stdio: "inherit" });
 
   const root = path.join(process.cwd(), "storage");
   const marker = path.join(root, "data", ".initialized");

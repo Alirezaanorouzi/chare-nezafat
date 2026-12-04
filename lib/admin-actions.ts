@@ -4,10 +4,13 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import {
+  blogPostSchema,
   categorySchema,
   serviceSchema,
   settingsSchema,
 } from "@/lib/validators";
+import { parseBlogSections } from "@/lib/blog-sections";
+import { BLOG_RELATED_LINK_OPTIONS } from "@/lib/blog-related-options";
 
 async function requireAdmin() {
   const session = await auth();
@@ -114,6 +117,67 @@ export async function updateSettings(formData: FormData) {
   });
   revalidatePath("/");
   revalidatePath("/admin/settings");
+}
+
+function revalidateBlogPaths(slug?: string) {
+  revalidatePath("/blog");
+  revalidatePath("/sitemap.xml");
+  if (slug) revalidatePath(`/blog/${slug}`);
+}
+
+export async function upsertBlogPost(formData: FormData) {
+  await requireAdmin();
+  const href = (formData.get("relatedLandingHref") as string) || "";
+  const label = (formData.get("relatedLandingLabel") as string) || "";
+  const data = blogPostSchema.parse({
+    title: formData.get("title"),
+    slug: formData.get("slug"),
+    metaDescription: formData.get("metaDescription"),
+    excerpt: formData.get("excerpt"),
+    sectionsRaw: formData.get("sectionsRaw"),
+    relatedLandingHref: href || undefined,
+    relatedLandingLabel: label || undefined,
+    publishedAt: formData.get("publishedAt"),
+    published: formData.get("published") === "on",
+  });
+
+  const sections = parseBlogSections(data.sectionsRaw);
+  let relatedLandingHref = data.relatedLandingHref ?? null;
+  let relatedLandingLabel = data.relatedLandingLabel?.trim() || null;
+  if (relatedLandingHref && !relatedLandingLabel) {
+    relatedLandingLabel =
+      BLOG_RELATED_LINK_OPTIONS.find((o) => o.href === relatedLandingHref)?.label ??
+      null;
+  }
+  const payload = {
+    title: data.title,
+    slug: data.slug,
+    metaDescription: data.metaDescription,
+    excerpt: data.excerpt,
+    sections,
+    relatedLandingHref,
+    relatedLandingLabel,
+    publishedAt: new Date(data.publishedAt),
+    published: data.published,
+  };
+
+  const id = formData.get("id") as string | null;
+  let slug = data.slug;
+  if (id) {
+    const updated = await prisma.blogPost.update({ where: { id }, data: payload });
+    slug = updated.slug;
+  } else {
+    await prisma.blogPost.create({ data: payload });
+  }
+  revalidateBlogPaths(slug);
+  revalidatePath("/admin/blog");
+}
+
+export async function deleteBlogPost(id: string) {
+  await requireAdmin();
+  const row = await prisma.blogPost.delete({ where: { id } });
+  revalidateBlogPaths(row.slug);
+  revalidatePath("/admin/blog");
 }
 
 export async function markMessageRead(id: string, read: boolean) {

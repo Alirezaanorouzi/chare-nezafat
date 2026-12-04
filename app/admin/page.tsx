@@ -8,10 +8,11 @@ import { Card } from "@/components/ui/card";
 export const metadata = { title: "داشبورد" };
 
 export default async function AdminDashboardPage() {
-  const [serviceCount, unread, categoryCount] = await Promise.all([
+  const [serviceCount, unread, categoryCount, blogCount] = await Promise.all([
     prisma.service.count(),
     prisma.contactMessage.count({ where: { read: false } }),
     prisma.category.count(),
+    prisma.blogPost.count(),
   ]);
 
   return (
@@ -30,7 +31,7 @@ export default async function AdminDashboardPage() {
         </form>
       </div>
       <AdminNav />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <p className="text-sm text-slate-500">خدمات</p>
           <p className="text-3xl font-bold">{serviceCount}</p>
@@ -42,6 +43,13 @@ export default async function AdminDashboardPage() {
           <p className="text-sm text-slate-500">دسته‌ها</p>
           <p className="text-3xl font-bold">{categoryCount}</p>
           <Link href="/admin/categories" className="text-sm text-brand-sky">
+            مدیریت
+          </Link>
+        </Card>
+        <Card>
+          <p className="text-sm text-slate-500">مقالات مجله</p>
+          <p className="text-3xl font-bold">{blogCount}</p>
+          <Link href="/admin/blog" className="text-sm text-brand-sky">
             مدیریت
           </Link>
         </Card>
